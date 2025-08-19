@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Screenshot Resizer</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Screenshot Resizer</h1>
+        <form method="POST" enctype="multipart/form-data" class="upload-form">
+            <label class="file-label">Upload Screenshots</label>
+            <input type="file" name="screenshots" multiple required class="file-input">
+            
+            <label>Select Platform:</label>
+            <select name="platform" class="select-input">
+                <option value="ios">iOS</option>
+                <option value="android">Android</option>
+                <option value="both" selected>Both</option>
+            </select>
+
+            <label>Select Image Format:</label>
+            <select name="img_format" class="select-input">
+                <option value="png" selected>PNG</option>
+                <option value="jpg">JPG</option>
+            </select>
+
+            <button type="submit" class="btn">Resize & Zip</button>
+        </form>
+
+        {% if zip_file %}
+            <div class="result">
+                <p>Resizing complete! <a href="/download/{{ zip_file }}" class="download-link">Download ZIP</a></p>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
